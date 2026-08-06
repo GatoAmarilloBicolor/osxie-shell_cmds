@@ -24,57 +24,57 @@ BISON_TARGET(Expr expr/expr.y ${CMAKE_CURRENT_BINARY_DIR}/expr.c)
 include(InstallSymlink)
 set(BINARY_PACKAGING_MODE ON)
 
-add_darling_executable(basename basename/basename.c)
-add_darling_executable(chroot chroot/chroot.c)
-add_darling_executable(date date/date.c date/netdate.c date/vary.c)
-add_darling_executable(dirname dirname/dirname.c)
-add_darling_executable(echo echo/echo.c)
-add_darling_executable(pwd pwd/pwd.c)
-add_darling_executable(env env/env.c env/envopts.c)
-add_darling_executable(yes yes/yes.c)
-add_darling_executable(false false/false.c)
-add_darling_executable(true true/true.c)
-add_darling_executable(apply apply/apply.c)
-add_darling_executable(getopt getopt/getopt.c)
-add_darling_executable(hostname hostname/hostname.c)
-add_darling_executable(kill kill/kill.c)
-add_darling_executable(killall killall/killall.c)
-add_darling_executable(mktemp mktemp/mktemp.c)
-add_darling_executable(nice nice/nice.c)
-add_darling_executable(nohup nohup/nohup.c)
-add_darling_executable(printenv printenv/printenv.c)
-add_darling_executable(printf printf/printf.c)
-add_darling_executable(renice renice/renice.c)
-add_darling_executable(script script/script.c)
-add_darling_executable(seq seq/seq.c)
-add_darling_executable(shlock shlock/shlock.c)
-add_darling_executable(sleep sleep/sleep.c)
-add_darling_executable(systime systime/systime.c)
-add_darling_executable(tee tee/tee.c)
-add_darling_executable(test-bin test/test.c)
+add_osxie_executable(basename basename/basename.c)
+add_osxie_executable(chroot chroot/chroot.c)
+add_osxie_executable(date date/date.c date/netdate.c date/vary.c)
+add_osxie_executable(dirname dirname/dirname.c)
+add_osxie_executable(echo echo/echo.c)
+add_osxie_executable(pwd pwd/pwd.c)
+add_osxie_executable(env env/env.c env/envopts.c)
+add_osxie_executable(yes yes/yes.c)
+add_osxie_executable(false false/false.c)
+add_osxie_executable(true true/true.c)
+add_osxie_executable(apply apply/apply.c)
+add_osxie_executable(getopt getopt/getopt.c)
+add_osxie_executable(hostname hostname/hostname.c)
+add_osxie_executable(kill kill/kill.c)
+add_osxie_executable(killall killall/killall.c)
+add_osxie_executable(mktemp mktemp/mktemp.c)
+add_osxie_executable(nice nice/nice.c)
+add_osxie_executable(nohup nohup/nohup.c)
+add_osxie_executable(printenv printenv/printenv.c)
+add_osxie_executable(printf printf/printf.c)
+add_osxie_executable(renice renice/renice.c)
+add_osxie_executable(script script/script.c)
+add_osxie_executable(seq seq/seq.c)
+add_osxie_executable(shlock shlock/shlock.c)
+add_osxie_executable(sleep sleep/sleep.c)
+add_osxie_executable(systime systime/systime.c)
+add_osxie_executable(tee tee/tee.c)
+add_osxie_executable(test-bin test/test.c)
 set_target_properties(test-bin PROPERTIES OUTPUT_NAME test)
-add_darling_executable(time time/time.c)
-add_darling_executable(uname uname/uname.c)
-add_darling_executable(users users/users.c)
-add_darling_executable(what what/what.c)
-add_darling_executable(whereis whereis/whereis.c)
-add_darling_executable(which which/which.c)
+add_osxie_executable(time time/time.c)
+add_osxie_executable(uname uname/uname.c)
+add_osxie_executable(users users/users.c)
+add_osxie_executable(what what/what.c)
+add_osxie_executable(whereis whereis/whereis.c)
+add_osxie_executable(which which/which.c)
 
-add_darling_executable(who who/who.c who/utmpentry.c)
+add_osxie_executable(who who/who.c who/utmpentry.c)
 target_compile_definitions(who PRIVATE
 	_UTMPX_COMPAT
 	SUPPORT_UTMPX
 )
 
-add_darling_executable(xargs xargs/strnsubst.c xargs/xargs.c)
-add_darling_executable(find find/find.c  find/function.c  find/ls.c  find/main.c  find/misc.c  find/operator.c  find/option.c ${CMAKE_CURRENT_BINARY_DIR}/find_getdate.c)
-add_darling_executable(hexdump hexdump/conv.c  hexdump/display.c  hexdump/hexdump.c  hexdump/hexsyntax.c  hexdump/odsyntax.c  hexdump/parse.c)
-add_darling_executable(jot jot/jot.c)
-add_darling_executable(id id/id.c)
-add_darling_executable(lastcomm lastcomm/lastcomm.c)
-add_darling_executable(logname logname/logname.c)
-add_darling_executable(path_helper path_helper/path_helper.c)
-add_darling_executable(expr ${CMAKE_CURRENT_BINARY_DIR}/expr.c)
+add_osxie_executable(xargs xargs/strnsubst.c xargs/xargs.c)
+add_osxie_executable(find find/find.c  find/function.c  find/ls.c  find/main.c  find/misc.c  find/operator.c  find/option.c ${CMAKE_CURRENT_BINARY_DIR}/find_getdate.c)
+add_osxie_executable(hexdump hexdump/conv.c  hexdump/display.c  hexdump/hexdump.c  hexdump/hexsyntax.c  hexdump/odsyntax.c  hexdump/parse.c)
+add_osxie_executable(jot jot/jot.c)
+add_osxie_executable(id id/id.c)
+add_osxie_executable(lastcomm lastcomm/lastcomm.c)
+add_osxie_executable(logname logname/logname.c)
+add_osxie_executable(path_helper path_helper/path_helper.c)
+add_osxie_executable(expr ${CMAKE_CURRENT_BINARY_DIR}/expr.c)
 
 # Apple now includes ash (predecessor of dash), but it seems they don't install it
 # according to `sh.xcconfig`, there are plans to replace `/bin/sh` with ash, but for now they still use the bash version
@@ -86,21 +86,21 @@ if (COMPONENT_cli_extra)
 endif()
 
 install(TARGETS date echo pwd kill sleep expr test-bin
-	DESTINATION libexec/darling/bin)
+	DESTINATION libexec/osxie/bin)
 
 install(TARGETS env which basename dirname apply nohup getopt true false killall mktemp
 	nice printenv printf renice script seq systime shlock id
 	tee time uname jot lastcomm logname
 	users what whereis xargs find hexdump hostname yes who
-	DESTINATION libexec/darling/usr/bin)
+	DESTINATION libexec/osxie/usr/bin)
 
-install(TARGETS path_helper DESTINATION libexec/darling/usr/libexec
+install(TARGETS path_helper DESTINATION libexec/osxie/usr/libexec
 	PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 
-install(TARGETS chroot DESTINATION libexec/darling/usr/sbin)
+install(TARGETS chroot DESTINATION libexec/osxie/usr/sbin)
 
-InstallSymlink(id libexec/darling/usr/bin/groups)
-InstallSymlink(id libexec/darling/usr/bin/whoami)
+InstallSymlink(id libexec/osxie/usr/bin/groups)
+InstallSymlink(id libexec/osxie/usr/bin/whoami)
 
 set(man1
 	alias/alias.1
@@ -155,7 +155,7 @@ set(man1
 	yes/yes.1
 )
 
-install(FILES ${man1} "test/[.1" DESTINATION libexec/darling/usr/share/man/man1)
+install(FILES ${man1} "test/[.1" DESTINATION libexec/osxie/usr/share/man/man1)
 
 set(man8
 	chroot/chroot.8
@@ -166,4 +166,4 @@ set(man8
 	renice/renice.8
 )
 
-install(FILES ${man8} DESTINATION libexec/darling/usr/share/man/man8)
+install(FILES ${man8} DESTINATION libexec/osxie/usr/share/man/man8)

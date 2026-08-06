@@ -9,7 +9,7 @@ include_directories(
 	${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-add_darling_executable(ash
+add_osxie_executable(ash
 	alias.c
 	arith_yacc.c
 	arith_yylex.c
@@ -49,6 +49,6 @@ target_link_libraries(ash
 	edit
 )
 
-install(TARGETS ash DESTINATION libexec/darling/bin)
+install(TARGETS ash DESTINATION libexec/osxie/bin)
 
-install(FILES sh.1 DESTINATION libexec/darling/usr/share/man/man1 RENAME ash.1)
+install(FILES sh.1 DESTINATION libexec/osxie/usr/share/man/man1 RENAME ash.1)
